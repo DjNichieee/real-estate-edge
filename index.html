@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>The Real Estate Edge</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+  html{
+  scroll-behavior: smooth;
+}
+
+:root{
+  --bg:#FFFDF1;
+  --card:#ffffff;
+  --accent:#FFCE99;
+  --highlight:#FF9644;
+  --text:#562F00;
+  --muted:#8a6b55;
+  --dark:#17324d;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:'Inter', system-ui, sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.75;
+}
+
+/* NAV */
+header{
+  position:sticky;
+  top:0;
+  z-index:20;
+  backdrop-filter: blur(8px);
+  background:rgba(255,253,241,.9);
+  transition: box-shadow .3s ease;
+}
+header.scrolled{ box-shadow:0 6px 20px rgba(0,0,0,.08); }
+
+.navbar{
+  max-width:1100px;
+  margin:auto;
+  padding:18px 24px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-family:'Playfair Display', serif;
+  font-size:20px;
+  color:var(--dark);
+}
+.logo-box{
+  background:var(--dark);
+  color:#fff;
+  padding:6px 9px;
+  font-size:13px;
+  border-radius:4px;
+}
+
+.nav a{
+  margin-left:22px;
+  text-decoration:none;
+  font-size:14px;
+  font-weight:600;
+  color:var(--text);
+  position:relative;
+}
+.nav a::after{
+  content:"";
+  position:absolute;
+  left:0; bottom:-4px;
+  width:0; height:2px;
+  background:var(--highlight);
+  transition:.3s;
+}
+.nav a:hover::after{ width:100%; }
+
+/* HERO */
+.hero{
+  text-align:center;
+  padding:90px 20px;
+  background:#f4eddc;
+}
+.hero h1{
+  font-family:'Playfair Display', serif;
+  font-size:54px;
+  color:var(--dark);
+}
+.hero p{
+  max-width:650px;
+  margin:0 auto 30px;
+  color:var(--muted);
+}
+.hero button{
+  background:var(--dark);
+  color:#fff;
+  border:none;
+  padding:14px 28px;
+  border-radius:999px;
+  font-weight:600;
+  cursor:pointer;
+}
+
+/* MAIN */
+main{
+  max-width:1100px;
+  margin:auto;
+  padding:70px 24px;
+}
+
+.section-header h2{
+  font-family:'Playfair Display', serif;
+  font-size:30px;
+  margin-bottom:30px;
+}
+
+/* FEATURED */
+.featured-card{
+  display:grid;
+  grid-template-columns:1.2fr 1fr;
+  gap:30px;
+  background:var(--card);
+  border-radius:18px;
+  overflow:hidden;
+  box-shadow:0 12px 35px rgba(0,0,0,.08);
+}
+.featured-card img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+.card-content{ padding:36px; }
+
+.tag{
+  background:var(--dark);
+  color:#fff;
+  font-size:11px;
+  padding:6px 12px;
+  border-radius:999px;
+  display:inline-block;
+  margin-bottom:14px;
+}
+.card-content h3{
+  font-family:'Playfair Display', serif;
+  font-size:28px;
+  color:var(--dark);
+}
+.meta{ font-size:13px; color:var(--muted); }
+
+.read-btn{
+  background:var(--highlight);
+  color:#fff;
+  border:none;
+  padding:10px 20px;
+  border-radius:999px;
+  font-weight:600;
+  cursor:pointer;
+}
+
+/* ARTICLES GRID */
+.articles-grid{
+  margin-top:70px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:28px;
+}
+
+.article-card{
+  background:var(--card);
+  border-radius:16px;
+  padding:22px;
+  box-shadow:0 10px 30px rgba(0,0,0,.08);
+}
+.article-card img{
+  width:100%;
+  border-radius:12px;
+  margin-bottom:16px;
+}
+.article-card h4{
+  font-family:'Playfair Display', serif;
+  color:var(--dark);
+}
+.article-card p{
+  font-size:14px;
+  color:var(--muted);
+}
+
+/* MODAL */
+.modal-bg{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.55);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:100;
+}
+.modal{
+  background:var(--card);
+  max-width:900px;
+  width:92%;
+  max-height:90vh;
+  overflow-y:auto;
+  border-radius:18px;
+  padding:46px;
+  position:relative;
+}
+.modal img{
+  width:100%;
+  border-radius:14px;
+  margin:24px 0;
+}
+.modal h2{
+  font-family:'Playfair Display', serif;
+  font-size:34px;
+  color:var(--dark);
+}
+.modal h3{
+  font-family:'Playfair Display', serif;
+  color:var(--dark);
+  margin-top:28px;
+}
+.close-btn{
+  position:absolute;
+  top:18px; right:22px;
+  font-size:22px;
+  background:none;
+  border:none;
+  cursor:pointer;
+}
+
+/* VIDEO */
+.video-wrapper{
+  position:relative;
+  padding-top:56.25%;
+  margin:30px 0;
+}
+.video-wrapper iframe{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+}
+
+/* FOOTER */
+footer{
+  text-align:center;
+  padding:26px;
+  font-size:13px;
+  color:var(--muted);
+  border-top:1px solid var(--accent);
+}
+</style>
+</head>
+
+<body>
+
+<header id="navbar">
+  <div class="navbar">
+    <div class="logo">
+      <div class="logo-box">RE</div>The Real Estate Edge
+    </div>
+
+    <div class="nav">
+      <a href="#home">Home</a>
+      <a href="#articles">Articles</a>
+      <a href="#about">About</a>
+    </div>
+  </div>
+</header>
+
+
+<section class="hero">
+  <h1>The Real Estate Edge</h1>
+  <p>Your guide to smart real estate decisions.</p>
+  <button onclick="openArticle('market')">Explore Articles →</button>
+</section>
+
+<section id="home" style="max-width:900px;margin:80px auto 0;padding:0 24px;">
+  <h2 style="font-family:'Playfair Display',serif;font-size:32px;color:var(--dark);">
+    Welcome to The Real Estate Edge
+  </h2>
+  <p style="font-size:16px;color:var(--muted);max-width:720px;">
+    The Real Estate Edge is an academic blog project created to demonstrate how
+    strategic digital marketing content can influence real estate decisions.
+    This platform explores market tips, luxury home promotion, and investment
+    strategies using modern content formats such as visuals, video, and
+    data-driven insights.
+  </p>
+</section>
+
+
+<main>
+  <section id="articles">
+  <main>
+    <div class="section-header">
+      <h2>Featured Insights</h2>
+    </div>
+
+  <div class="featured-card">
+    <img src="img/res.jpg">
+    <div class="card-content">
+      <span class="tag">MARKET TIPS</span>
+      <h3>How Social Media Marketing Sells Homes Faster</h3>
+      <div class="meta">February 2026 · Nika Fuentes</div>
+      <p>Buyers now discover homes online before contacting agents.</p>
+      <button class="read-btn" onclick="openArticle('market')">Read Article</button>
+    </div>
+  </div>
+
+  </main>
+  
+
+  <div class="section-header">
+    <h2>Latest Articles</h2>
+  </div>
+
+  <div class="articles-grid">
+    <div class="article-card">
+      <img src="img/res1.jpg">
+      <span class="tag">LUXURY HOMES</span>
+      <h4>Marketing Luxury Homes in the Digital Era</h4>
+      <p>Expert strategies for attracting high-net-worth buyers.</p>
+      <button class="read-btn" onclick="openArticle('luxury')">Read Article</button>
+    </div>
+
+    <div class="article-card">
+      <img src="img/res2.jpg">
+      <span class="tag">INVESTMENT</span>
+      <h4>Why Investment Properties Still Win in 2026</h4>
+      <p>AI-assisted insights on long-term property growth.</p>
+      <button class="read-btn" onclick="openArticle('investment')">Read Article</button>
+    </div>
+  </div>
+</main>
+
+<section id="about" style="background:#f4eddc;padding:80px 24px;">
+  <div style="max-width:900px;margin:auto;">
+    <h2 style="font-family:'Playfair Display',serif;font-size:30px;color:var(--dark);">
+      About The Author
+    </h2>
+
+    <p style="font-size:16px;color:var(--text);max-width:700px;">
+      Hi, I’m <strong> Nika Fuentes</strong>, 20 years old, currently a
+      <strong>College Student</strong>. This blog was created as part of an
+      academic project to showcase web design, UI/UX principles, and strategic
+      content creation applied to real estate marketing.
+    </p>
+
+    <p style="font-size:15px;color:var(--muted);">
+      I’m interested in digital marketing, real estate systems, and creating
+      user-focused web experiences that combine content strategy with clean design.
+    </p>
+  </div>
+</section>
+
+
+<footer style="background:#1f3e55;color:#d6e1ea;">
+  <div style="max-width:1100px;margin:auto;padding:60px 24px;display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;">
+
+    <!-- BRAND -->
+    <div>
+      <div style="display:flex;align-items:center;gap:10px;font-family:'Playfair Display',serif;font-size:20px;">
+        <div style="background:#ff9644;color:#fff;padding:6px 10px;border-radius:4px;">RE</div>
+        The Real Estate Edge
+      </div>
+      <p style="margin-top:14px;font-size:14px;color:#b7c7d6;">
+        Your trusted guide to smart real estate decisions.
+        Providing strategic insights, market analysis,
+        and luxury property showcases.
+      </p>
+
+      <div style="margin-top:16px;display:flex;gap:14px;font-size:18px;">
+        <span>🌐</span>
+        <span>📘</span>
+        <span>📸</span>
+        <span>💼</span>
+      </div>
+    </div>
+
+    <!-- LINKS -->
+    <div>
+      <h4 style="margin-bottom:14px;">Quick Links</h4>
+      <p><a href="#home" style="color:#b7c7d6;text-decoration:none;">Home</a></p>
+      <p><a href="#articles" style="color:#b7c7d6;text-decoration:none;">All Articles</a></p>
+      <p><a href="#articles" style="color:#b7c7d6;text-decoration:none;">Market Tips</a></p>
+      <p><a href="#articles" style="color:#b7c7d6;text-decoration:none;">Luxury Homes</a></p>
+    </div>
+
+    <!-- CONTACT -->
+    <div>
+      <h4 style="margin-bottom:14px;">Contact</h4>
+      <p style="font-size:14px;">📍 Pagadian City, Philippines</p>
+      <p style="font-size:14px;">📧 nikafuentes@email.com</p>
+    </div>
+
+  </div>
+
+  <div style="text-align:center;padding:18px;font-size:13px;color:#9fb3c8;border-top:1px solid rgba(255,255,255,.1);">
+    © 2026 The Real Estate Edge · Academic Blog Project
+  </div>
+</footer>
+
+
+<div class="modal-bg" id="modalBg" onclick="closeModal(event)">
+  <div class="modal" id="modalContent"></div>
+</div>
+
+<script>
+const articles = {
+
+  market: {
+    title: "How Social Media Marketing Sells Homes Faster in Today’s Market",
+    video: "https://www.youtube.com/embed/C9IF1eKT0dE",
+    content: `
+      <img src="img/res.jpg" alt="Real estate social media marketing">
+
+      <div class="video-wrapper">
+        <iframe src="https://www.youtube.com/embed/C9IF1eKT0dE" allowfullscreen></iframe>
+      </div>
+
+      <p>
+        In today’s real estate market, simply listing a home on traditional platforms
+        is no longer enough. Buyers are discovering properties through Instagram,
+        Facebook, and short-form video content long before they ever contact an agent.
+      </p>
+
+      <p>
+        Social media marketing allows real estate professionals to increase visibility,
+        build trust, and influence buyer decisions earlier in the journey.
+        When used strategically, it helps homes sell faster.
+      </p>
+
+      <h3>First Impressions Happen Online</h3>
+      <p>
+        The first impression of a property now happens on a mobile screen.
+        High-quality photos, vertical videos, and engaging captions instantly
+        shape buyer interest and perception.
+      </p>
+
+      <p>
+        Properties that are visually appealing receive more saves, shares,
+        and inquiries compared to basic listings.
+      </p>
+
+      <h3>Lifestyle Sells More Than Square Footage</h3>
+      <p>
+        Buyers are not just buying a house — they are buying a lifestyle.
+        Social media allows agents to showcase neighborhoods, amenities,
+        and daily living experiences that buyers connect with emotionally.
+      </p>
+
+      <h3>Consistency Builds Trust</h3>
+      <p>
+        Consistent posting builds credibility. Agents who regularly share
+        listings, tips, and insights are seen as knowledgeable professionals.
+      </p>
+
+      <h3>Strong Closing</h3>
+      <p>
+        Real estate is no longer just about listings.
+        It is about visibility, branding, and connection.
+        Agents who use social media strategically generate more leads
+        and close deals faster.
+      </p>
+
+      <div class="strategy">
+        <strong>Marketing Strategy Behind This Blog:</strong><br>
+        SEO-focused keywords • Repurposable into Instagram reels and carousels •
+        Can be turned into short-form video scripts •
+        Targets real estate professionals and sellers
+      </div>
+    `
+  },
+
+  luxury: {
+    title: "Marketing Luxury Homes in the Digital Era",
+    video: "https://www.youtube.com/embed/3v0oFJr5jYc",
+    content: `
+      <img src="img/res1.jpg" alt="Luxury home marketing">
+
+      <div class="video-wrapper">
+        <iframe src="https://www.youtube.com/embed/3v0oFJr5jYc" allowfullscreen></iframe>
+      </div>
+
+      <p>
+        Marketing luxury homes requires a different strategy compared to
+        standard residential properties. High-end buyers expect exclusivity,
+        premium presentation, and emotional storytelling.
+      </p>
+
+      <p>
+        In the digital era, luxury real estate marketing focuses on
+        cinematic visuals, refined branding, and curated online presence.
+      </p>
+
+      <h3>Luxury Buyers Value Experience</h3>
+      <p>
+        Luxury buyers are investing in lifestyle, comfort, and prestige.
+        Digital content allows agents to highlight these experiences
+        through visuals and storytelling.
+      </p>
+
+      <h3>High-End Visual Presentation</h3>
+      <p>
+        Drone footage, professional photography, and cinematic walkthroughs
+        communicate quality and exclusivity expected by luxury buyers.
+      </p>
+
+      <h3>Branding Builds Authority</h3>
+      <p>
+        Agents who maintain a polished online presence are perceived
+        as experts in the luxury market.
+      </p>
+
+      <h3>Strong Closing</h3>
+      <p>
+        In luxury real estate, perception drives value.
+        Strategic digital marketing attracts the right audience
+        and reinforces trust.
+      </p>
+
+      <div class="strategy">
+        <strong>Marketing Strategy Behind This Blog:</strong><br>
+        Targets luxury brokers • Visual-first content •
+        High-end branding • Authority building
+      </div>
+    `
+  },
+
+  investment: {
+    title: "Why Investment Properties Still Win in 2026",
+    video: "https://www.youtube.com/embed/8v9LkC3QpRk",
+    content: `
+      <img src="img/res2.jpg" alt="Investment property insights">
+
+      <div class="video-wrapper">
+        <iframe src="https://www.youtube.com/embed/8v9LkC3QpRk" allowfullscreen></iframe>
+      </div>
+
+      <p>
+        Despite market fluctuations, investment properties remain
+        one of the most reliable long-term wealth-building strategies.
+        In 2026, data and technology guide smarter decisions.
+      </p>
+
+      <p>
+        Investors now rely on AI-powered tools, market analytics,
+        and rental demand forecasts to maximize returns.
+      </p>
+
+      <h3>Data-Driven Property Selection</h3>
+      <p>
+        AI helps identify high-growth areas, rental demand,
+        and future development opportunities.
+      </p>
+
+      <h3>Rental Demand Remains Strong</h3>
+      <p>
+        Urban centers continue to show consistent rental demand,
+        making investment properties attractive.
+      </p>
+
+      <h3>Long-Term Strategy Over Short-Term Gains</h3>
+      <p>
+        Successful investors focus on sustainability rather than quick profits.
+      </p>
+
+      <h3>Strong Closing</h3>
+      <p>
+        Investment properties remain a powerful financial strategy
+        when guided by data and long-term planning.
+      </p>
+
+      <div class="strategy">
+        <strong>Marketing Strategy Behind This Blog:</strong><br>
+        Investor-focused keywords • AI-assisted insights •
+        Educational content • Long-term value positioning
+      </div>
+    `
+  }
+
+};
+
+function openArticle(key){
+  const a = articles[key];
+  document.getElementById("modalContent").innerHTML =
+    `<button class="close-btn" onclick="closeModal()">✕</button>
+     <h2>${a.title}</h2>
+     ${a.content}`;
+  document.getElementById("modalBg").style.display = "flex";
+}
+
+function closeModal(e){
+  if(!e || e.target.id === "modalBg"){
+    document.getElementById("modalBg").style.display = "none";
+  }
+}
+
+window.addEventListener("scroll",()=>{
+  document.getElementById("navbar")
+    .classList.toggle("scrolled", scrollY > 10);
+});
+</script>
+
+
+</body>
+</html>
